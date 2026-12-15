@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail utilisateur{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="me-3">
+                        <i class="bi bi-person-circle fs-1 text-primary"></i>
+                    </div>
+                    <div>
+                        <h1 class="h4 mb-0 page-title">{{ user.email }}</h1>
+                        <small class="text-muted">Utilisateur n°{{ user.id }}</small>
+                    </div>
+                </div>
+
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th style="width: 180px;">Id</th>
+                            <td>{{ user.id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Âge</th>
+                            <td>{{ user.age is not null ? user.age ~ ' ans' : 'Non renseigné' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Téléphone</th>
+                            <td>{{ user.phoneNumber ?? 'Non renseigné' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Rôles</th>
+                            <td>
+                                {% if 'ROLE_ADMIN' in user.roles %}
+                                    <span class="badge bg-warning text-dark">Admin</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Utilisateur</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Statut</th>
+                            <td>
+                                {% if user.enabled %}
+                                    <span class="badge bg-success">Actif</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Bloqué</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>2FA (Google Auth)</th>
+                            <td>
+                                {% if user.googleAuthenticatorEnabled %}
+                                    <span class="badge bg-success"><i class="bi bi-shield-check me-1"></i>Activée</span>
+                                    <small class="text-muted ms-2">
+                                        ({{ user.remainingBackupCodesCount }} code(s) de secours restant(s))
+                                    </small>
+                                {% else %}
+                                    <span class="badge bg-light text-muted border">Désactivée</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="d-flex gap-2 mt-4 flex-wrap">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Retour
+                        </a>
+                        <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-primary">
+                            <i class="bi bi-pencil me-1"></i> Modifier
+                        </a>
+                        {% if user.id != app.user.id %}
+                            <form method="post" action="{{ path('app_user_toggle', {'id': user.id}) }}" class="d-inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ user.id) }}">
+                                <button class="btn {{ user.enabled ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                    <i class="bi {{ user.enabled ? 'bi-slash-circle' : 'bi-check-circle' }} me-1"></i>
+                                    {{ user.enabled ? 'Bloquer' : 'Débloquer' }}
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if user.googleAuthenticatorEnabled %}
+                            <form method="post" action="{{ path('app_user_reset_2fa', {'id': user.id}) }}" class="d-inline" onsubmit="return confirm('Réinitialiser la 2FA de cet utilisateur ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('reset_2fa' ~ user.id) }}">
+                                <button class="btn btn-outline-warning">
+                                    <i class="bi bi-shield-slash me-1"></i> Réinitialiser la 2FA
+                                </button>
+                            </form>
+                        {% endif %}
+                        {{ include('user/_delete_form.html.twig') }}
+                    {% else %}
+                        <a href="{{ path('app_profile') }}" class="btn btn-primary">
+                            <i class="bi bi-pencil me-1"></i> Modifier mon profil
+                        </a>
+                        <a href="{{ path('app_2fa_setup') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-shield-check me-1"></i> Gérer ma 2FA
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

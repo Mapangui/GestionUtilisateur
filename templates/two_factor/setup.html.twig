@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Configuration 2FA{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h4 mb-1 page-title">
+                        <i class="bi bi-shield-lock me-2 text-primary"></i>Double authentification (2FA)
+                    </h1>
+                    <small class="text-muted">{{ app.user.email }}</small>
+                </div>
+                {% if isEnabled %}
+                    <span class="badge bg-success fs-6">
+                        <i class="bi bi-shield-check me-1"></i>Activée (obligatoire)
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning text-dark fs-6">Configuration requise</span>
+                {% endif %}
+            </div>
+
+            {{ include('two_factor/_backup_codes_alert.html.twig') }}
+
+            {% if isEnabled %}
+                <p class="mb-3">
+                    Votre compte est protégé par Google Authenticator. La double authentification est obligatoire sur cette application.
+                </p>
+
+                <p class="text-muted small mb-4">
+                    Codes de secours restants : <strong>{{ remainingBackupCodesCount }}</strong>
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <form method="post" action="{{ path('app_2fa_backup_codes') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('regenerate_backup_codes') }}">
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-repeat me-1"></i> Régénérer les codes de secours
+                        </button>
+                    </form>
+
+                    <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary ms-auto">
+                        <i class="bi bi-arrow-left me-1"></i> Retour au profil
+                    </a>
+                </div>
+            {% else %}
+                <div class="alert alert-warning small mb-4">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    La double authentification est obligatoire pour accéder à l’application. Veuillez la configurer ci-dessous.
+                </div>
+
+                {{ include('two_factor/_setup_qr_card.html.twig') }}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

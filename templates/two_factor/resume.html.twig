@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reprendre la configuration 2FA{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-exclamation fs-1 text-primary"></i>
+                <h1 class="h4 mt-2 page-title">Finaliser l’inscription</h1>
+                <p class="text-muted small mb-0">
+                    Saisissez vos identifiants pour reprendre la configuration de votre code Google Authenticator.
+                </p>
+            </div>
+
+            {{ form_start(resumeForm) }}
+                <div class="mb-3">
+                    {{ form_label(resumeForm.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(resumeForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(resumeForm.email) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(resumeForm.password, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(resumeForm.password, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(resumeForm.password) }}
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    <i class="bi bi-arrow-right-circle me-1"></i> Reprendre la configuration 2FA
+                </button>
+            {{ form_end(resumeForm) }}
+
+            <p class="text-center mt-3 mb-0">
+                <a href="{{ path('app_login') }}" class="text-muted small">Retour à la connexion</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

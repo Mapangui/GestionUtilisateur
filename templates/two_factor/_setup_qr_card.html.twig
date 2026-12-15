@@ -1,0 +1,30 @@
+<div class="row g-4 align-items-center">
+    <div class="col-md-5 text-center">
+        <div class="border rounded p-3 bg-white d-inline-block">
+            <img src="{{ qrCodeDataUri }}" alt="QR Code Google Authenticator" class="img-fluid" width="220" height="220">
+        </div>
+    </div>
+    <div class="col-md-7">
+        <h2 class="h6 fw-bold">1. Scannez le QR code</h2>
+        <p class="small text-muted">
+            Ouvrez l’application <strong>Google Authenticator</strong> (ou compatible TOTP) et scannez le QR code ci-contre.
+        </p>
+
+        <p class="small mb-1 fw-semibold">Ou saisissez la clé manuellement :</p>
+        <div class="bg-light border rounded p-2 mb-3 text-break">
+            <code class="user-select-all text-dark">{{ secret }}</code>
+        </div>
+
+        <h2 class="h6 fw-bold">2. Confirmez avec un code</h2>
+        {{ form_start(setupForm) }}
+            <div class="mb-3">
+                {{ form_label(setupForm.code, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(setupForm.code, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(setupForm.code) }}
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-shield-check me-1"></i> Valider et activer la 2FA
+            </button>
+        {{ form_end(setupForm) }}
+    </div>
+</div>

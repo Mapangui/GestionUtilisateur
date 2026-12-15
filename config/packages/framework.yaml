@@ -1,0 +1,14 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    session:
+        enabled: true
+        handler_id: session.handler.native_file
+        save_path: '%kernel.cache_dir%/sessions'
+        cookie_secure: auto
+        cookie_samesite: lax
+        cookie_httponly: true
+
+when@test:
+    framework:
+        test: true

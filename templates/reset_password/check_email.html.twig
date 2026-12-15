@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Email envoyé{% endblock %}
+
+{% block body %}
+<div class="alert alert-success">
+    Si un compte correspondant à votre adresse email existe, un email contenant un lien de réinitialisation vient de vous être envoyé.
+    Ce lien expirera dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+</div>
+<p><a href="{{ path('app_login') }}">Retour à la connexion</a></p>
+{% endblock %}

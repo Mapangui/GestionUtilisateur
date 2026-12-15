@@ -1,0 +1,9 @@
+﻿/vendor/
+/var/
+/node_modules/
+/public/bundles/
+/public/assets/
+.env.local
+.env.*.local
+.idea/
+.vscode/

@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-person-circle fs-1 text-primary"></i>
+                <h1 class="h4 mt-2 page-title">Mon profil</h1>
+                <small class="text-muted">{{ app.user.email }}</small>
+                <div class="mt-2 small text-muted">
+                    <span class="me-3">
+                        <i class="bi bi-calendar3 me-1"></i>Âge : <strong>{{ app.user.age is not null ? app.user.age ~ ' ans' : 'Non renseigné' }}</strong>
+                    </span>
+                    <span>
+                        <i class="bi bi-telephone me-1"></i>Téléphone : <strong>{{ app.user.phoneNumber ?? 'Non renseigné' }}</strong>
+                    </span>
+                </div>
+            </div>
+
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4 mb-3">
+                        {{ form_label(form.age, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.age, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.age) }}
+                    </div>
+                    <div class="col-sm-8 mb-3">
+                        {{ form_label(form.phoneNumber, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.phoneNumber, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.phoneNumber) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.first, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.plainPassword.second, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword) }}
+                </div>
+
+                <p class="text-muted small">Laissez le mot de passe vide pour le conserver.</p>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    <i class="bi bi-check-lg me-1"></i> Enregistrer
+                </button>
+            {{ form_end(form) }}
+        </div>
+
+        <div class="card p-4 mt-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h2 class="h5 mb-1 page-title">
+                        <i class="bi bi-shield-lock me-1 text-primary"></i>Double authentification (2FA)
+                    </h2>
+                    {% if app.user.googleAuthenticatorEnabled %}
+                        <span class="badge bg-success"><i class="bi bi-shield-check me-1"></i>Activée</span>
+                        <span class="text-muted small ms-2">Protégée par Google Authenticator</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Configuration requise</span>
+                        <span class="text-muted small ms-2">La 2FA est obligatoire</span>
+                    {% endif %}
+                </div>
+                <a href="{{ path('app_2fa_setup') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-gear me-1"></i> {{ app.user.googleAuthenticatorEnabled ? 'Gérer la 2FA' : 'Configurer la 2FA' }}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

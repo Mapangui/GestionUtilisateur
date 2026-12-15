@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublié{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4">
+            <div class="text-center mb-4">
+                <i class="bi bi-key fs-1 text-primary"></i>
+                <h1 class="h4 mt-2 page-title">Mot de passe oublié</h1>
+            </div>
+
+            {{ form_start(requestForm) }}
+                <div class="mb-3">
+                    {{ form_label(requestForm.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(requestForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(requestForm.email) }}
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    <i class="bi bi-envelope me-1"></i> Envoyer le lien
+                </button>
+            {{ form_end(requestForm) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

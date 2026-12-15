@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'utilisateur{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4">
+            <h1 class="h4 page-title mb-4"><i class="bi bi-pencil-square me-2"></i>Modifier {{ user.email }}</h1>
+            {{ include('user/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+            <div class="d-flex gap-2 mt-3">
+                <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Retour
+                </a>
+                {{ include('user/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

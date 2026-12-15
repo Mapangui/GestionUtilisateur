@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des utilisateurs{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title mb-0"><i class="bi bi-list-ul me-2"></i>Utilisateurs</h1>
+    <a href="{{ path('app_user_new') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Nouvel utilisateur
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Email</th>
+                    <th>Âge</th>
+                    <th>Téléphone</th>
+                    <th>Rôles</th>
+                    <th>Statut</th>
+                    <th>2FA</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for user in users %}
+                <tr>
+                    <td class="text-muted">{{ user.id }}</td>
+                    <td><i class="bi bi-envelope me-1 text-muted"></i>{{ user.email }}</td>
+                    <td>{{ user.age is not null ? user.age : '—' }}</td>
+                    <td>{{ user.phoneNumber ?? '—' }}</td>
+                    <td>
+                        {% if 'ROLE_ADMIN' in user.roles %}
+                            <span class="badge bg-warning text-dark badge-role">Admin</span>
+                        {% else %}
+                            <span class="badge bg-secondary badge-role">Utilisateur</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.enabled %}
+                            <span class="badge bg-success">Actif</span>
+                        {% else %}
+                            <span class="badge bg-danger">Bloqué</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.googleAuthenticatorEnabled %}
+                            <span class="badge bg-success"><i class="bi bi-shield-check me-1"></i>Activée</span>
+                        {% else %}
+                            <span class="badge bg-light text-muted border">Désactivée</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ path('app_user_show', {'id': user.id}) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% if user.id != app.user.id %}
+                            <form method="post" action="{{ path('app_user_toggle', {'id': user.id}) }}" class="d-inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ user.id) }}">
+                                <button class="btn btn-sm {{ user.enabled ? 'btn-outline-danger' : 'btn-outline-success' }}" title="{{ user.enabled ? 'Bloquer' : 'Débloquer' }}">
+                                    <i class="bi {{ user.enabled ? 'bi-slash-circle' : 'bi-check-circle' }}"></i>
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                        Aucun utilisateur trouvé
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
